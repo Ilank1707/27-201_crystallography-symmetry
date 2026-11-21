@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* Layout: split study bench. Stereogram (left, large) | explanation + controls + 3D sphere (right).
+   Colours are tokens so every utility follows the light/dark theme. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-axis: var(--axis);
+  --color-roto: var(--roto);
+  --color-mirror: var(--mirror);
+  --color-inv: var(--inv);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-math: "STIX Two Text", "Cambria Math", Cambria, "Times New Roman", serif;
+}
+
+:root {
+  --bg: #eef1f4;
+  --surface: #fbfcfd;
+  --soft: #e3e8ee;
+  --ink: #142032;
+  --muted: #566176;
+  --line: #d3d9e2;
+  --axis: #2453c4;   /* proper rotation axes */
+  --roto: #7a3cc0;   /* rotoinversion axes */
+  --mirror: #c4342b; /* mirror planes */
+  --inv: #0a8571;    /* inversion centre */
+  --accent: #c87400; /* the point you are working with */
+  --ok: #157a3c;
+  --bad: #b8226b;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1117;
+    --surface: #131a23;
+    --soft: #1b2430;
+    --ink: #e4eaf2;
+    --muted: #95a2b4;
+    --line: #273342;
+    --axis: #74a0ff;
+    --roto: #bb93ff;
+    --mirror: #ff6f63;
+    --inv: #3fd5b4;
+    --accent: #ffb547;
+    --ok: #4bd383;
+    --bad: #f472b6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1117;
+  --surface: #131a23;
+  --soft: #1b2430;
+  --ink: #e4eaf2;
+  --muted: #95a2b4;
+  --line: #273342;
+  --axis: #74a0ff;
+  --roto: #bb93ff;
+  --mirror: #ff6f63;
+  --inv: #3fd5b4;
+  --accent: #ffb547;
+  --ok: #4bd383;
+  --bad: #f472b6;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+.ob {
+  text-decoration: overline;
+  text-decoration-thickness: 1.4px;
+  text-underline-offset: 0;
+}
+.math {
+  font-family: var(--font-math);
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.touch-none-svg {
+  touch-action: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
